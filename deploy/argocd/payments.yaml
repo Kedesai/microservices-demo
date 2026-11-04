@@ -1,0 +1,24 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: catalog
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Kedesai/microservices-demo.git
+    targetRevision: HEAD
+    path: src/payments/chart
+    helm:
+      releaseName: payments
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: watchn
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+
